@@ -1,0 +1,18 @@
+version: '3'
+
+services:
+  tomcat:
+    container_name: tomcat
+    environment:
+      - JAVA_OPTS=-Xmx3g -Xms512m -XX:MaxPermSize=1024m -Dalo.env=P
+    build: ./tomcat/
+    
+    restart: aways
+    ports:
+      - "80:8080"
+      #- tomcatvol:/java/apache-tomcat-8.0.43
+#volumes:
+#  - ./tomcat/cgf/tomcat-users.xml:/java/apache-tomcat-8.0.43/conf/tomcat-users.xml
+
+#volumes:
+#  tomcatvol:/sgv/
