@@ -11,6 +11,9 @@ sudo true
 # sudo apt-get update
 # sudo apt-get install lxc-docker -y
 
+# install git
+sudo apt-get install git curl wget -y
+
 # Alternatively you can use the official docker install script
 wget -qO- https://get.docker.com/ | sh
 

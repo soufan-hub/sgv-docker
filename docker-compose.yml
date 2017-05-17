@@ -4,15 +4,29 @@ services:
   tomcat:
     container_name: tomcat
     environment:
-      - JAVA_OPTS=-Xmx3g -Xms512m -XX:MaxPermSize=1024m -Dalo.env=P
+      - JAVA_OPTS=-Xmx3g -Xms512m -XX:MaxPermSize=1024m -Dalo.env=P -Dalo.hibernate.hbm2ddl.auto=create -Dlog.path=/java/log -DmongoHost=homologacao.aloingressos.com.br:27017 -D1111org.apache.commons.logging.LogFactory=org.apache.commons.logging.impl.LogFactoryImpl -Duser.timezone=Brazil/East
     build: ./tomcat/
-    
-    restart: aways
     ports:
       - "80:8080"
-      #- tomcatvol:/java/apache-tomcat-8.0.43
-#volumes:
-#  - ./tomcat/cgf/tomcat-users.xml:/java/apache-tomcat-8.0.43/conf/tomcat-users.xml
+    links:
+      - postgres
+    volumes:
+      #- ./tomcat/cfg/:/java/apache-tomcat-8.0.43/conf/
+      - /etc/localtime:/etc/localtime
+      - /etc/timezone:/etc/timezone
+      #- tomcat-data:/java/tomcat/
 
-#volumes:
-#  tomcatvol:/sgv/
+  postgres:
+    container_name: postgres
+    build: ./postgres/
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+      - /etc/timezone:/etc/timezone
+      - /etc/localtime:/etc/localtime
+    ports:
+      - "5432:5432"
+volumes:
+  db-data:
+  tomcat-data:

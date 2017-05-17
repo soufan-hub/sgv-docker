@@ -1,4 +1,6 @@
-FROM ubuntu:14.04.5
+#FROM ubuntu:14.04.5
+FROM ubuntu:16.04
+
 USER root
 
 MAINTAINER Lucas Dall Agnol "lucas@aloingressos.com.br"
@@ -7,7 +9,7 @@ RUN umask 644
 RUN mkdir -p /java/install
 
 RUN apt-get update
-RUN apt-get install -y software-properties-common unzip htop
+RUN apt-get install -y software-properties-common unzip htop sudo postgresql-client inetutils-ping vim
 
 # REPOSITORIOS
 # REPO JAVA
@@ -29,10 +31,23 @@ RUN wget -N -P /java/install -v http://ftp.unicamp.br/pub/apache/tomcat/tomcat-8
 WORKDIR /java
 RUN unzip -o ./install/apache-tomcat-*.zip
 RUN mv apache-tomcat-8.0.43 tomcat
+
+# BAIXANDO JARS CLASSPATH TOMCAT
+RUN wget -N -P /java/tomcat/lib http://central.maven.org/maven2/org/postgresql/postgresql/42.1.1.jre7/postgresql-42.1.1.jre7.jar
+RUN wget -N -P /java/tomcat/lib http://central.maven.org/maven2/org/primefaces/primefaces/5.3/primefaces-5.3.jar
+RUN wget -N -P /java/tomcat/lib http://central.maven.org/maven2/org/glassfish/javax.faces/2.2.6/javax.faces-2.2.6.jar
+
+RUN wget -N -P /java/tomcat/webapps -v http://homologacao.aloingressos.com.br:81/hudson/view/SGV/job/alo-sgv-web/ws/target/sgv.war
+RUN wget -N -P /java/tomcat/webapps -v http://homologacao.aloingressos.com.br:81/hudson/view/Static/job/static/ws/target/static.war
+RUN wget -N -O /java/tomcat/webapps/validation-ws.war -v http://homologacao.aloingressos.com.br:81/hudson/view/SGV/job/alo-validation-sgv-ws/ws/target/ProducerWS.war
+
 RUN chmod 775 -Rf tomcat
 EXPOSE 8080
 
 ADD ./cfg/tomcat-users.xml ./tomcat/conf/
+ADD ./cfg/context.xml ./tomcat/conf/
 
-CMD ["./tomcat/bin/catalina.sh", "run"] 
+VOLUME  ["/java/tomcat"]
+
+CMD ["/java/tomcat/bin/catalina.sh", "run"] 
 
