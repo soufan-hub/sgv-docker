@@ -27,7 +27,7 @@ RUN apt-get update && apt-get -y -q install python-software-properties software-
     && apt-get -y -q install postgresql-9.3 postgresql-client-9.3 postgresql-contrib-9.3
 
 USER postgres
-RUN wget https://s3.amazonaws.com/sga-file.voy.com.br/sgv/alo.dump -O /tmp/alo.dump
+RUN wget -v https://s3.amazonaws.com/sga-file.voy.com.br/sgv/alo.dump -O /tmp/alo.dump
 
 RUN /etc/init.d/postgresql start \
     && psql -c "CREATE USER alo WITH SUPERUSER PASSWORD 'alo2020';" \
