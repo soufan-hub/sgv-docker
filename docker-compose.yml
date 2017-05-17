@@ -4,7 +4,7 @@ services:
   tomcat:
     container_name: tomcat
     environment:
-      - JAVA_OPTS=-Xmx3g -Xms512m -XX:MaxPermSize=1024m -Dalo.env=P -Dalo.hibernate.hbm2ddl.auto=create -Dlog.path=/java/log -DmongoHost=homologacao.aloingressos.com.br:27017 -D1111org.apache.commons.logging.LogFactory=org.apache.commons.logging.impl.LogFactoryImpl -Duser.timezone=Brazil/East
+      - JAVA_OPTS=-Xmx3g -Xms512m -XX:MaxPermSize=1024m -Dalo.env=P -Dalo.hibernate.hbm2ddl.auto=validate -Dlog.path=/java/log -DmongoHost=homologacao.aloingressos.com.br:27017 -D1111org.apache.commons.logging.LogFactory=org.apache.commons.logging.impl.LogFactoryImpl -Duser.timezone=Brazil/East
     build: ./tomcat/
     ports:
       - "80:8080"
