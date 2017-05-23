@@ -28,17 +28,19 @@ RUN apt-get install -y software-properties-common unzip htop sudo postgresql-cli
 WORKDIR /java
 RUN wget -N -P /java/install -v https://s3.amazonaws.com/sga-file.voy.com.br/sgv/new/install/jdk-8u131-linux-x64.tar.gz && true
 RUN tar xvzf ./install/jdk*.tar.gz
-RUN echo "export JAVA_HOME=/java/jdk-8u131-linux-x64" >> /etc/environment
+RUN mv /java/jdk-* /java/jdk
+RUN echo "export JAVA_HOME=/java/jdk" >> /etc/environment
 RUN echo "export PATH=$PATH:$JAVA_HOME/bin" >> /etc/environment
 
 # INSTALANDO TOMCAT 8.0.43
 RUN wget -N -P /java/install -v https://s3.amazonaws.com/sga-file.voy.com.br/sgv/new/install/apache-tomcat-8.0.44.zip && true
 
 RUN unzip -o ./install/apache-tomcat-*.zip
-RUN mv apache-tomcat-8.0.44 tomcat
+RUN mv apache-tomcat-* tomcat
 
 # BAIXANDO JARS CLASSPATH TOMCAT
-RUN wget -N -P /java/tomcat/lib http://central.maven.org/maven2/org/postgresql/postgresql/42.1.1.jre7/postgresql-42.1.1.jre7.jar
+#RUN 
+RUN wget -N -P /java/tomcat/lib http://central.maven.org/maven2/org/postgresql/postgresql/42.1.1/postgresql-42.1.1.jar
 RUN wget -N -P /java/tomcat/lib http://central.maven.org/maven2/org/primefaces/primefaces/5.3/primefaces-5.3.jar
 RUN wget -N -P /java/tomcat/lib http://central.maven.org/maven2/org/glassfish/javax.faces/2.2.6/javax.faces-2.2.6.jar
 
