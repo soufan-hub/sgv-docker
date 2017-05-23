@@ -11,13 +11,18 @@ services:
     links:
       - postgres
     volumes:
-      #- ./tomcat/cfg/:/java/apache-tomcat-8.0.43/conf/
+      #- tomcat-webapps:/java/tomcat/webapps
       - /etc/localtime:/etc/localtime
       - /etc/timezone:/etc/timezone
-      #- tomcat-data:/java/tomcat/
+      #- /java/tomcat/logs:/java/tomcat/logs:ro
+      #- /java/tomcat/webapps:/java/tomcat/webapps:ro
+    depends_on:
+      - postgres
 
   postgres:
     container_name: postgres
+    environment:
+      - PGPASSWORD=alo2020
     build: ./postgres/
     ports:
       - "5432:5432"
@@ -28,5 +33,7 @@ services:
     ports:
       - "5432:5432"
 volumes:
+  tomcat-webapps:
+    external: true
   db-data:
-  tomcat-data:
+#  tomcat-data:

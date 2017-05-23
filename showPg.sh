@@ -1,3 +1,3 @@
 #!/bin/bash
 
-psql -h postgres -U alo alop_sgv
+sudo docker exec --user root -it postgres bash

@@ -27,27 +27,30 @@ RUN update-java-alternatives -s java-7-oracle
 RUN apt-get install -y oracle-java7-set-default
 
 # INSTALANDO TOMCAT 8.0.43
-RUN wget -N -P /java/install -v http://ftp.unicamp.br/pub/apache/tomcat/tomcat-8/v8.0.43/bin/apache-tomcat-8.0.43.zip
+RUN wget -N -P /java/install -v https://s3.amazonaws.com/sga-file.voy.com.br/sgv/new/install/apache-tomcat-8.0.44.zip && true
 WORKDIR /java
 RUN unzip -o ./install/apache-tomcat-*.zip
-RUN mv apache-tomcat-8.0.43 tomcat
+RUN mv apache-tomcat-8.0.44 tomcat
 
 # BAIXANDO JARS CLASSPATH TOMCAT
 RUN wget -N -P /java/tomcat/lib http://central.maven.org/maven2/org/postgresql/postgresql/42.1.1.jre7/postgresql-42.1.1.jre7.jar
 RUN wget -N -P /java/tomcat/lib http://central.maven.org/maven2/org/primefaces/primefaces/5.3/primefaces-5.3.jar
 RUN wget -N -P /java/tomcat/lib http://central.maven.org/maven2/org/glassfish/javax.faces/2.2.6/javax.faces-2.2.6.jar
 
-RUN wget -N -P /java/tomcat/webapps -v http://homologacao.aloingressos.com.br:81/hudson/view/SGV/job/alo-sgv-web/ws/target/sgv.war
-RUN wget -N -P /java/tomcat/webapps -v http://homologacao.aloingressos.com.br:81/hudson/view/Static/job/static/ws/target/static.war
-RUN wget -N -O /java/tomcat/webapps/validation-ws.war -v http://homologacao.aloingressos.com.br:81/hudson/view/SGV/job/alo-validation-sgv-ws/ws/target/ProducerWS.war
+#RUN wget -N -P /java/tomcat/webapps -v http://homologacao.aloingressos.com.br:81/hudson/view/SGV/job/alo-sgv-web/ws/target/sgv.war;exit
+#RUN wget -N -P /java/tomcat/webapps -v http://homologacao.aloingressos.com.br:81/hudson/view/Static/job/static/ws/target/static.war
+#RUN wget -N -O /java/tomcat/webapps/validation-ws.war -v http://homologacao.aloingressos.com.br:81/hudson/view/SGV/job/alo-validation-sgv-ws/ws/target/ProducerWS.war
 
 RUN chmod 775 -Rf tomcat
+#RUN ln -s tomcat/webapps tomcat/deploy
 EXPOSE 8080
 
 ADD ./cfg/tomcat-users.xml ./tomcat/conf/
 ADD ./cfg/context.xml ./tomcat/conf/
+ADD ./cfg/server.xml ./tomcat/conf/
+#ADD http://homologacao.aloingressos.com.br:81/hudson/view/SGV/job/alo-sgv-web/ws/target/sgv.war /java/tomcat/webapps
 
-VOLUME  ["/java/tomcat"]
+
 
 CMD ["/java/tomcat/bin/catalina.sh", "run"] 
 
