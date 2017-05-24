@@ -8,14 +8,7 @@ MAINTAINER Lucas Dall Agnol "lucas@aloingressos.com.br"
 RUN umask 644
 
 RUN apt-get update
-RUN apt-get install -y software-properties-common 
-RUN apt-get install -y unzip
-RUN apt-get install -y curl
-RUN apt-get install -y wget
-RUN apt-get install -y sudo
-RUN apt-get install -y openssl
-RUN apt-get install -y git
-RUN apt-get install -y vim
+RUN apt-get install -y software-properties-common unzip curl wget sudo openssl git vim
 
 #RUN wget -qO- https://get.docker.com/ | sh
 #RUN curl -fsSL https://raw.githubusercontent.com/CWSpear/local-persist/master/scripts/install.sh | sudo bash -xs -- --upstart
