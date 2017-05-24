@@ -13,6 +13,11 @@ sudo true
 # sudo apt-get update
 # sudo apt-get install lxc-docker -y
 
+# removing old docker 
+sudo apt-get remove docker* -y  
+sudo apt-get autoremove -y
+sudo apt-get autoclean -y
+
 # install git
 sudo apt-get install git curl wget -y
 
