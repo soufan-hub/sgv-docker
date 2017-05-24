@@ -33,13 +33,17 @@ sudo sh -c "curl -L https://raw.githubusercontent.com/docker/compose/${COMPOSE_V
 # Install docker-cleanup command
 cd /tmp
 git clone https://gist.github.com/76b450a0c986e576e98b.git
+git fetch && git pull
 cd 76b450a0c986e576e98b
 sudo mv docker-cleanup /usr/local/bin/docker-cleanup
 sudo chmod +x /usr/local/bin/docker-cleanup
 	
 	
 # git clone sgv-docker repo
+cd /tmp
 git clone https://bitbucket.org/aloingressos/sgv-docker.git
+git fetch && git pull
 cd sgv-docker
+
 sudo docker-compose build
 sudo docker-compose up -d
