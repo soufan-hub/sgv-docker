@@ -14,8 +14,8 @@ services:
       #- tomcat-webapps:/java/tomcat/webapps
       - /etc/localtime:/etc/localtime
       - /etc/timezone:/etc/timezone
+      - /java/tomcat/webapps:/java/tomcat/webapps
       #- /java/tomcat/logs:/java/tomcat/logs:ro
-      #- /java/tomcat/webapps:/java/tomcat/webapps:ro
     depends_on:
       - postgres
 
@@ -24,14 +24,12 @@ services:
     environment:
       - PGPASSWORD=alo2020
     build: ./postgres/
-    ports:
-      - "5432:5432"
+    expose:
+      - "5432"
     volumes:
       - db-data:/var/lib/postgresql
       - /etc/timezone:/etc/timezone
       - /etc/localtime:/etc/localtime
-    ports:
-      - "5432:5432"
 volumes:
   tomcat-webapps:
     external: true

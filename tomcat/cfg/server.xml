@@ -137,6 +137,7 @@
                pattern="%h %l %u %t &quot;%r&quot; %s %b" />
 
       </Host>
+<!--
       <Host name="deploys"  appBase="deploys"
             unpackWARs="true" autoDeploy="true" undeployOldVersions="true">
 
@@ -145,6 +146,7 @@
                pattern="%h %l %u %t &quot;%r&quot; %s %b" />
 
       </Host>
+-->      
     </Engine>
   </Service>
 </Server>
