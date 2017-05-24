@@ -62,5 +62,7 @@
     />
 
 	<ResourceLink global="jdbc/ALOP_SGV" name="jdbc/ALOP_SGV" type="javax.sql.DataSource" />
-  <ResourceLink global="jdbc/ValidatorDS" name="jdbc/ValidatorDS" type="javax.sql.DataSource" />    
+	<ResourceLink global="jdbc/ValidatorDS" name="jdbc/ValidatorDS" type="javax.sql.DataSource" />
+	    
+	<CookieProcessor className="org.apache.tomcat.util.http.LegacyCookieProcessor" />
 </Context>
