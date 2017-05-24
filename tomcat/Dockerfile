@@ -1,4 +1,3 @@
-#FROM ubuntu:14.04.5
 FROM ubuntu:16.04
 
 USER root

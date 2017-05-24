@@ -1,41 +1,24 @@
-FROM ubuntu:14.04.5
+FROM ubuntu:16.04
+
 USER root
 
 MAINTAINER Lucas Dall Agnol "lucas@aloingressos.com.br"
 
 RUN umask 644
-RUN useradd -ms /bin/bash alo
-RUN mkdir -p /java/install
 
+# Installation:
+# Import MongoDB public GPG key AND create a MongoDB list file
+RUN apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv EA312927
+RUN apt-get install -y --no-install-recommends software-properties-common unzip sudo inetutils-ping vim wget curl
+RUN echo "deb http://repo.mongodb.org/apt/ubuntu $(cat /etc/lsb-release | grep DISTRIB_CODENAME | cut -d= -f2)/mongodb-org/3.2 multiverse" | tee /etc/apt/sources.list.d/mongodb-org-3.2.list
 
-RUN apt-get update
-RUN apt-get install -y software-properties-common unzip
+RUN apt-get update && apt-get install -y mongodb-org=3.2 mongodb-org-server=3.2 mongodb-org-shell=3.2 mongodb-org-> mongos=3.2 mongodb-org-tools=3.2
 
-# REPOSITORIOS
-# REPO JAVA
-RUN add-apt-repository -y ppa:webupd8team/java
-RUN echo "deb http://ppa.launchpad.net/webupd8team/java/ubuntu precise main" > /etc/apt/sources.list.d/webupd8team-java.list
-RUN echo "deb-src http://ppa.launchpad.net/webupd8team/java/ubuntu precise main" >> /etc/apt/sources.list.d/webupd8team-java.list
-RUN apt-key adv --keyserver keyserver.ubuntu.com --recv-keys EEA14886
+# Create the MongoDB data directory
+RUN mkdir -p /data/db
 
-# INSTALANDO POSTGRES
-RUN apt-get update && apt-get install -y \
-	python-software-properties \
-	postgresql postgresql-contrib
+# Expose port 27017 from the container to the host
+EXPOSE 27017
 
-# INSTALANDO JAVA
-RUN echo debconf shared/accepted-oracle-license-v1-1 select true | sudo debconf-set-selections
-RUN echo debconf shared/accepted-oracle-license-v1-1 seen true | sudo debconf-set-selections
-RUN apt-get install -y oracle-java7-installer
-RUN update-java-alternatives -s java-7-oracle
-RUN apt-get install -y oracle-java7-set-default
-
-# INSTALANDO TOMCAT 8.0.43
-RUN wget -N -P /java/install -v http://ftp.unicamp.br/pub/apache/tomcat/tomcat-8/v8.0.43/bin/apache-tomcat-8.0.43.zip
-WORKDIR /java
-RUN unzip -o ./install/apache-tomcat-8.0.43.zip
-RUN chmod 775 -Rf ./apache-tomcat-8.0.43 
-RUN ./apache-tomcat-8.0.43/bin/startup.sh
-
-#USER alo
-
+# Set usr/bin/mongod as the dockerized entry-point application
+ENTRYPOINT ["/usr/bin/mongod"]

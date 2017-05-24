@@ -10,6 +10,7 @@ services:
       - "80:8080"
     links:
       - postgres
+      - mongodb
     volumes:
       #- tomcat-webapps:/java/tomcat/webapps
       - /etc/localtime:/etc/localtime
@@ -30,5 +31,19 @@ services:
       - db-data:/var/lib/postgresql
       - /etc/timezone:/etc/timezone
       - /etc/localtime:/etc/localtime
+
+  mongodb:
+    container_name: mongodb
+#    environment:
+#      - PGPASSWORD=alo2020
+    build: ./mongodb/
+    expose:
+      - "27017"
+    volumes:
+      - mongodb-data:/var/lib/postgresql
+      - /etc/timezone:/etc/timezone
+      - /etc/localtime:/etc/localtime
+
 volumes:
   db-data:
+  mongodb-data:
