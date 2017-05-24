@@ -31,7 +31,4 @@ services:
       - /etc/timezone:/etc/timezone
       - /etc/localtime:/etc/localtime
 volumes:
-  tomcat-webapps:
-    external: true
   db-data:
-#  tomcat-data:
