@@ -40,17 +40,20 @@ sudo chmod +x /usr/local/bin/docker-cleanup
 	
 	
 # git clone sgv-docker repo
-cd
+sudo mkdir -p /java
+cd /java
 git clone https://bitbucket.org/aloingressos/sgv-docker.git
 cd sgv-docker
 git fetch && git pull
 
+sudo docker-cleanup
 sudo docker container prune --force
 sudo docker container rm tomcat -f
 sudo docker container rm postgres -f	
 sudo docker-compose build
 sudo docker-compose down
 sudo docker-compose up -d
+./updateMongo.sh
 ./updateSgv.sh
 ./updateStatic.sh
 ./updateValidator.sh
