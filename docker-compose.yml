@@ -40,6 +40,8 @@ services:
     build: ./mongodb/
     expose:
       - "27017"
+    ports:
+      - "27017:27017"
     volumes:
       - /var/lib/mongodbdata:/var/lib/mongodbdata
       - /etc/timezone:/etc/timezone
