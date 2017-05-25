@@ -34,16 +34,13 @@ services:
 
   mongodb:
     container_name: mongodb
-#    environment:
-#      - PGPASSWORD=alo2020
     build: ./mongodb/
     expose:
       - "27017"
     volumes:
-      - mongodb-data:/var/lib/postgresql
+      - /var/lib/mongodbdata:/var/lib/mongodbdata
       - /etc/timezone:/etc/timezone
       - /etc/localtime:/etc/localtime
 
 volumes:
   db-data:
-  mongodb-data:
