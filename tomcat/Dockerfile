@@ -56,6 +56,7 @@ RUN chmod 775 -Rf tomcat
 EXPOSE 8080
 
 ADD ./scripts/installWar.sh ./scripts
+ADD ./scripts/updateSgv.sh ./scripts
 ADD ./cfg/tomcat-users.xml ./tomcat/conf/
 ADD ./cfg/context.xml ./tomcat/conf/
 ADD ./cfg/server.xml ./tomcat/conf/
