@@ -55,7 +55,7 @@ RUN chmod 775 -Rf tomcat
 #RUN ln -s tomcat/webapps tomcat/deploy
 EXPOSE 8080
 
-ADD ./cfg/manager-ctx.xml ./tomcat/webapps/manager/META-INF/context.xml
+ADD ./scripts/installWar.sh ./scripts
 ADD ./cfg/tomcat-users.xml ./tomcat/conf/
 ADD ./cfg/context.xml ./tomcat/conf/
 ADD ./cfg/server.xml ./tomcat/conf/
