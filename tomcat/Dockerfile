@@ -32,9 +32,8 @@ RUN echo "export JAVA_HOME=/java/jdk" >> /etc/bash.bashrc
 RUN echo "export PATH=$PATH:$JAVA_HOME/bin" >> /etc/bash.bashrc
 
 # INSTALANDO TOMCAT 8.0.43
-RUN wget -N -P /java/install -v https://s3.amazonaws.com/sga-file.voy.com.br/sgv/new/install/apache-tomcat-8.0.44.zip
-#RUN wget -N -P /java/install -v http://ftp.unicamp.br/pub/apache/tomcat/tomcat-8/v8.5.15/bin/apache-tomcat-8.5.15.zip
-#RUN curl -z -O /java/install/apache-tomcat-8.0.44.zip https://s3.amazonaws.com/sga-file.voy.com.br/sgv/new/install/apache-tomcat-8.0.44.zip && true
+#RUN wget -N -P /java/install -v https://s3.amazonaws.com/sga-file.voy.com.br/sgv/new/install/apache-tomcat-8.0.44.zip
+RUN wget -N -P /java/install -v https://s3.amazonaws.com/sga-file.voy.com.br/sgv/new/install/apache-tomcat-8.5.15.zip
 
 RUN unzip -o ./install/apache-tomcat-*.zip
 RUN mv apache-tomcat-* tomcat
