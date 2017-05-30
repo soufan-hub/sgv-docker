@@ -61,6 +61,10 @@ ADD ./scripts/updateValidator.sh ./scripts/
 ADD ./cfg/tomcat-users.xml ./tomcat/conf/
 ADD ./cfg/context.xml ./tomcat/conf/
 ADD ./cfg/server.xml ./tomcat/conf/
+
+ADD ./scripts/sgv/doDump.sh ./scripts/sgv
+ADD ./scripts/sgv/doRestore.sh ./scripts/sgv
+
 #ADD http://homologacao.aloingressos.com.br:81/hudson/view/SGV/job/alo-sgv-web/ws/target/sgv.war /java/tomcat/webapps
 
 ENV JAVA_HOME "/java/jdk"
