@@ -49,8 +49,8 @@ ADD ./cfg/context.xml ./tomcat/conf/
 ADD ./cfg/server.xml ./tomcat/conf/
 
 RUN mkdir bkps
-ADD ./scripts/sgv/doDump.sh ./scripts/sgv/ | true
-ADD ./scripts/sgv/doRestore.sh ./scripts/sgv/ | true
+ADD ./scripts/sgv/doDump.sh ./scripts/sgv/
+ADD ./scripts/sgv/doRestore.sh ./scripts/sgv/
 RUN chmod 775 -Rf bkps
 RUN chmod 775 -Rf scripts
 
