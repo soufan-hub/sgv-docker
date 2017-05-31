@@ -9,8 +9,3 @@ else
 	banner "ERRO BKP"
 	exit 1; 
 fi
-
-
-
-
-
