@@ -10,20 +10,6 @@ RUN mkdir -p /java/install
 RUN apt-get update
 RUN apt-get install --fix-missing -y software-properties-common unzip htop sudo postgresql-client inetutils-ping vim wget curl sysvbanner
 
-# REPOSITORIOS
-# REPO JAVA
-#RUN add-apt-repository -y ppa:webupd8team/java
-#RUN echo "deb http://ppa.launchpad.net/webupd8team/java/ubuntu precise main" > /etc/apt/sources.list.d/webupd8team-java.list
-#RUN echo "deb-src http://ppa.launchpad.net/webupd8team/java/ubuntu precise main" >> /etc/apt/sources.list.d/webupd8team-java.list
-#RUN apt-key adv --keyserver keyserver.ubuntu.com --recv-keys EEA14886
-#RUN apt-get update
-
-# INSTALANDO JAVA
-#RUN echo debconf shared/accepted-oracle-license-v1-1 select true | sudo debconf-set-selections
-#RUN echo debconf shared/accepted-oracle-license-v1-1 seen true | sudo debconf-set-selections
-#RUN apt-get install -y oracle-java7-installer
-#RUN update-java-alternatives -s java-7-oracle
-#RUN apt-get install -y oracle-java7-set-default#
 WORKDIR /java
 RUN wget -N -P /java/install -v https://s3.amazonaws.com/sga-file.voy.com.br/sgv/new/install/jdk-8u131-linux-x64.tar.gz && true
 RUN tar xvzf ./install/jdk*.tar.gz
@@ -63,8 +49,8 @@ ADD ./cfg/context.xml ./tomcat/conf/
 ADD ./cfg/server.xml ./tomcat/conf/
 
 RUN mkdir bkps
-ADD ./scripts/sgv/doDump.sh ./scripts/sgv/
-ADD ./scripts/sgv/doRestore.sh ./scripts/sgv/
+ADD ./scripts/sgv/doDump.sh ./scripts/sgv/ | true
+ADD ./scripts/sgv/doRestore.sh ./scripts/sgv/ | true
 RUN chmod 775 -Rf bkps
 RUN chmod 775 -Rf scripts
 
