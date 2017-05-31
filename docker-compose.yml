@@ -14,7 +14,6 @@ services:
       - postgres
       - mongodb
     volumes:
-      #- tomcat-webapps:/java/tomcat/webapps
       - /etc/localtime:/etc/localtime
       - /etc/timezone:/etc/timezone
       - /java/tomcat/webapps:/java/tomcat/webapps
