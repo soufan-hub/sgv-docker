@@ -1,11 +1,15 @@
 #!/bin/bash
-/usr/bin/pg_dump --host postgres --port 5432 --username "alo" --no-password  -Fc -Z9 --blobs --verbose --file "$1" "$2" 2>&1
+/usr/bin/pg_dump --host postgres --port 5432 --username "alo" --no-password  -Fc -Z9 --blobs --verbose --file "/java/bkps/$(basename $1)" "$2" 2>&1
 
 if [ -e "$1" ]; then
 	mv -vf "$1" /java/bkps
-	banner "BKP OK"
+	echo "###################################################################"
+	echo "BACKUP GERADO COM SUCESSO EM $(date)
+	echo "###################################################################"
 	exit 0;	
 else
-	banner "ERRO BKP"
+	echo "###################################################################"
+	echo "FALHA AO GERAR O BACKUP - $(date)
+	echo "###################################################################"
 	exit 1; 
 fi
