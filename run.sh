@@ -49,7 +49,7 @@ sudo docker-cleanup
 sudo docker container prune --force
 sudo docker container rm tomcat -f
 sudo docker container rm postgres -f	
-sudo docker-compose build
+sudo docker-compose build --no-cache
 sudo docker-compose down
 sudo docker-compose up -d
 ./updateMongo.sh
