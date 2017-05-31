@@ -8,7 +8,7 @@ RUN umask 644
 RUN mkdir -p /java/install
 
 RUN apt-get update
-RUN apt-get install -y software-properties-common unzip htop sudo postgresql-client inetutils-ping vim wget curl sysvbanner
+RUN apt-get install -y software-properties-common unzip htop sudo postgresql-client-9.3 inetutils-ping vim wget curl sysvbanner
 
 # REPOSITORIOS
 # REPO JAVA
