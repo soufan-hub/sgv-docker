@@ -17,7 +17,7 @@ services:
       - /etc/localtime:/etc/localtime
       - /etc/timezone:/etc/timezone
       - /java/tomcat/webapps:/java/tomcat/webapps
-      #- /java/tomcat/logs:/java/tomcat/logs:ro
+      - $HOME/SGV_BACKUPS:/java/bkps
     depends_on:
       - postgres
 
