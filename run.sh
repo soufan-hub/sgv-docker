@@ -37,7 +37,10 @@ cd 76b450a0c986e576e98b
 sudo git fetch && git pull
 sudo mv docker-cleanup /usr/local/bin/docker-cleanup
 sudo chmod +x /usr/local/bin/docker-cleanup
-	
+
+# Install ctop
+sudo wget https://github.com/bcicen/ctop/releases/download/v0.5/ctop-0.5-linux-amd64 -O /usr/local/bin/ctop
+sudo chmod +x /usr/local/bin/ctop		
 	
 # git clone sgv-docker repo
 sudo mkdir -p /java
