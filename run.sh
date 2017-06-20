@@ -4,6 +4,24 @@
 # Script only works if sudo caches the password for a few minutes
 sudo true
 
+if [ -e "/etc/init.d/glassfish" ]; then
+	echo "Parando/desativando servico local : glassfish"
+	sudo service glassfish stop;
+	sudo update-rc.d glassfish disable;
+fi
+
+if [ -e "/etc/init.d/postgresql" ]; then
+	echo "Parando/desativando servico local : postgresql"
+	sudo service postgresql stop;
+	sudo update-rc.d postgresql disable;
+fi
+
+if [ -e "/etc/init.d/mongodb" ]; then
+	echo "Parando/desativando servico local : mongodb"
+	sudo service mongodb stop;
+	sudo update-rc.d mongodb disable;
+fi
+
 # Install kernel extra's to enable docker aufs support
 # sudo apt-get -y install linux-image-extra-$(uname -r)
 
