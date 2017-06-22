@@ -3,6 +3,17 @@
 # Ask for the user password
 # Script only works if sudo caches the password for a few minutes
 sudo true
+	
+# Prevent sudo timeout
+sudo -v # ask for sudo password up-front
+while true; do
+  # Update user's timestamp without running a command
+  sudo -nv; sleep 1m
+  # Exit when the parent process is not running any more. In fact this loop
+  # would be killed anyway after being an orphan(when the parent process
+  # exits). But this ensures that and probably exit sooner.
+  kill -0 $$ 2>/dev/null || exit
+done &	
 
 if [ -e "/etc/init.d/glassfish" ]; then
 	echo "Parando/desativando servico local : glassfish"
@@ -23,7 +34,6 @@ if [ -e "/etc/init.d/mongodb" ]; then
 fi
 
 # Install kernel extra's to enable docker aufs support
-sudo -v
 sudo apt-get -y install linux-image-extra-$(uname -r)
 
 # Add Docker PPA and install latest version
@@ -33,27 +43,23 @@ sudo apt-get -y install linux-image-extra-$(uname -r)
 # sudo apt-get install lxc-docker -y
 
 # removing old docker 
-sudo -v
 sudo apt-gsudo move docker* -y  
 sudo apt-get autoremove -y
 sudo apt-get autoclean -y
 
 # install git
-sudo -v
 sudo apt-get install git curl wget -y
 
 # Alternatively you can use the official docker install script
 wget -qO- https://get.docker.com/ | sudo sh
 
 # Install docker-compose
-sudo -v
 COMPOSE_VERSION=`git ls-remote https://github.com/docker/compose | grep refs/tags | grep -oP "[0-9]+\.[0-9][0-9]+\.[0-9]+$" | tail -n 1`
 sudo sh -c "curl -L https://github.com/docker/compose/releases/download/${COMPOSE_VERSION}/docker-compose-`uname -s`-`uname -m` > /usr/local/bin/docker-compose"
 sudo chmod +x /usr/local/bin/docker-compose
 sudo sh -c "curl -L https://raw.githubusercontent.com/docker/compose/${COMPOSE_VERSION}/contrib/completion/bash/docker-compose > /etc/bash_completion.d/docker-compose"
 
 # Install docker-cleanup command
-sudo -v
 cd /tmp
 sudo git clone https://gist.github.com/76b450a0c986e576e98b.git
 cd 76b450a0c986e576e98b
@@ -62,38 +68,26 @@ sudo mv docker-cleanup /usr/local/bin/docker-cleanup
 sudo chmod +x /usr/local/bin/docker-cleanup
 
 # Install ctop
-sudo -v
 sudo wget https://github.com/bcicen/ctop/releases/download/v0.5/ctop-0.5-linux-amd64 -O /usr/local/bin/ctop
 sudo chmod +x /usr/local/bin/ctop		
 	
 # git clone sgv-docker repo
-sudo -v
 sudo mkdir -p /java
 sudo git clone https://bitbucket.org/aloingressos/sgv-docker.git /java/sgv-docker
 cd /java/sgv-docker
 sudo git reset --hard && sudo git fetch && sudo git pull
 
-sudo -v
 sudo docker-cleanup
 sudo docker container prune --force
 sudo docker container rm tomcat -f
 sudo docker container rm postgres -f
 	
-sudo -v			
 sudo docker-compose build --no-cache
 	
-sudo -v	
 sudo docker-compose down
 sudo docker-compose up -d
 	
-sudo -v	
 sudo ./updateMongo.sh
-
-sudo -v	
 sudo ./updateSgv.sh
-
-sudo -v
 sudo ./updateStatic.sh
-
-sudo -v
 sudo ./updateValidator.sh
