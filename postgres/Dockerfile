@@ -9,14 +9,6 @@ RUN umask 644
 RUN apt-get update
 RUN apt-get install -y software-properties-common unzip curl wget sudo openssl git vim
 
-#RUN wget -qO- https://get.docker.com/ | sh
-#RUN curl -fsSL https://raw.githubusercontent.com/CWSpear/local-persist/master/scripts/install.sh | sudo bash -xs -- --upstart
-#ADD ./scripts/install-docker-volume-local-persist.sh /tmp/install-docker-volume-local-persist.sh
-#ADD ./scripts/initPg.sh /tmp/initPg.sh
-
-#RUN ls -ltr /tmp/install-docker-volume-local-persist.sh
-#RUN bash -xs /tmp/install-docker-volume-local-persist.sh --upstart
-
 # REPOSITORIOS PG
 RUN apt-key adv --keyserver keyserver.ubuntu.com --recv-keys B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8
 RUN echo "deb http://apt.postgresql.org/pub/repos/apt/ precise-pgdg main" > /etc/apt/sources.list.d/pgdg.list
@@ -33,7 +25,7 @@ RUN echo "listen_addresses='*'" >> /etc/postgresql/9.3/main/postgresql.conf
 RUN echo "max_connections = 500" >> /etc/postgresql/9.3/main/postgresql.conf
 
 USER postgres
-RUN wget -v https://s3.amazonaws.com/sga-file.voy.com.br/sgv/new/alop_sgv.backup?8 -O /tmp/alo.dump
+RUN wget -v https://s3.amazonaws.com/sga-file.voy.com.br/sgv/new/alop_sgv_20170628.backup -O /tmp/alo.dump
 
 #RUN export export PGPASSWORD=alo2020
 RUN /etc/init.d/postgresql start \
