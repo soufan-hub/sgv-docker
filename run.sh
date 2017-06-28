@@ -77,14 +77,15 @@ sudo git clone https://bitbucket.org/aloingressos/sgv-docker.git /java/sgv-docke
 cd /java/sgv-docker
 sudo git reset --hard && sudo git fetch && sudo git pull
 
+sudo docker-compose down
 sudo docker-cleanup
-sudo docker container prune --force
+sudo docker volume prune -f
+sudo docker container prune -f
 sudo docker container rm tomcat -f
 sudo docker container rm postgres -f
 	
 sudo docker-compose build --no-cache
 	
-sudo docker-compose down
 sudo docker-compose up -d
 	
 sudo ./updateMongo.sh
