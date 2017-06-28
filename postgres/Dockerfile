@@ -25,7 +25,7 @@ RUN echo "listen_addresses='*'" >> /etc/postgresql/9.3/main/postgresql.conf
 RUN echo "max_connections = 500" >> /etc/postgresql/9.3/main/postgresql.conf
 
 USER postgres
-RUN wget -v https://s3.amazonaws.com/sga-file.voy.com.br/sgv/new/alop_sgv_20170628.backup -O /tmp/alo.dump
+RUN wget -v https://s3.amazonaws.com/sga-file.voy.com.br/sgv/new/alop_sgv_20170628.backup?1 -O /tmp/alo.dump
 
 #RUN export export PGPASSWORD=alo2020
 RUN /etc/init.d/postgresql start \
