@@ -29,6 +29,7 @@ RUN wget -v https://s3.amazonaws.com/sga-file.voy.com.br/sgv/new/alop_sgv_201706
 
 #RUN export export PGPASSWORD=alo2020
 RUN /etc/init.d/postgresql start \
+	&& dropdb --if-exists -e alop_sgv \
     && psql -c "CREATE USER alo WITH SUPERUSER PASSWORD 'alo2020';" \
     && psql -c "CREATE DATABASE alop_sgv OWNER alo;" \
     && psql -c "GRANT ALL on DATABASE alop_sgv TO alo;" \
