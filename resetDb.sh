@@ -1,3 +1,3 @@
 #!/bin/bash
 
-sudo docker exec --user root -it postgres bash -c "psql -h localhost -W -U alo alop_sgv -c 'select reset_sgv();'"
+sudo /java/sgv-docker/showTomcat.sh "psql -h postgres -U alo alop_sgv -c 'select reset_sgv();'"
