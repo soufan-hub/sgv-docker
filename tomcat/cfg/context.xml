@@ -31,36 +31,6 @@
     <!--
     <Valve className="org.apache.catalina.valves.CometConnectionManagerValve" />
     -->
-    <Resource name="jdbc/ALOP_SGV" auth="Container" type="javax.sql.DataSource" validationQuery="SELECT 1"
-      factory="org.apache.tomcat.jdbc.pool.DataSourceFactory"
-      username="alo"
-      password="alo2020" 
-      driverClassName="org.postgresql.Driver"
-      url="jdbc:postgresql://postgres:5432/alop_sgv?charSet=LATIN1" 
-      maxActive="300" 
-      maxIdle="10" 
-      maxWaitMillis="10000"
-      removeAbandonedOnBorrow="true"
-      removeAbandonedOnMaintenance="true"
-      removeAbandonedTimeout="60"
-      logAbandoned="true"
-    />
-
-    <Resource name="jdbc/ValidatorDS" auth="Container" type="javax.sql.DataSource" validationQuery="SELECT 1"
-      factory="org.apache.tomcat.jdbc.pool.DataSourceFactory"
-      username="alo"
-      password="alo2020" 
-      driverClassName="org.postgresql.Driver"
-      url="jdbc:postgresql://postgres:5432/alop_sgv?charSet=LATIN1" 
-      maxActive="300" 
-      maxIdle="10" 
-      maxWaitMillis="10000"
-      removeAbandonedOnBorrow="true"
-      removeAbandonedOnMaintenance="true"
-      removeAbandonedTimeout="60"
-      logAbandoned="true"
-    />
-
 	<ResourceLink global="jdbc/ALOP_SGV" name="jdbc/ALOP_SGV" type="javax.sql.DataSource" />
 	<ResourceLink global="jdbc/ValidatorDS" name="jdbc/ValidatorDS" type="javax.sql.DataSource" />
 	    

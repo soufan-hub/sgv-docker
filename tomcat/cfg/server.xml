@@ -43,6 +43,40 @@
               description="User database that can be updated and saved"
               factory="org.apache.catalina.users.MemoryUserDatabaseFactory"
               pathname="conf/tomcat-users.xml" />
+              
+    <Resource name="jdbc/ALOP_SGV" auth="Container" type="javax.sql.DataSource" validationQuery="SELECT 1"
+      factory="org.apache.tomcat.jdbc.pool.DataSourceFactory"
+      username="alo"
+      password="alo2020" 
+      driverClassName="org.postgresql.Driver"
+      url="jdbc:postgresql://postgres:5432/alop_sgv?charSet=LATIN1" 
+      maxActive="500" 
+      maxIdle="10" 
+      maxWaitMillis="10000"
+      removeAbandonedOnBorrow="true"
+      removeAbandonedOnMaintenance="true"
+      removeAbandonedTimeout="60"
+      logAbandoned="true"
+      testOnCreate="true"
+      testOnBorrow="true"
+    />
+
+    <Resource name="jdbc/ValidatorDS" auth="Container" type="javax.sql.DataSource" validationQuery="SELECT 1"
+      factory="org.apache.tomcat.jdbc.pool.DataSourceFactory"
+      username="alo"
+      password="alo2020" 
+      driverClassName="org.postgresql.Driver"
+      url="jdbc:postgresql://postgres:5432/alop_sgv?charSet=LATIN1" 
+      maxActive="500" 
+      maxIdle="10" 
+      maxWaitMillis="10000"
+      removeAbandonedOnBorrow="true"
+      removeAbandonedOnMaintenance="true"
+      removeAbandonedTimeout="60"
+      logAbandoned="true"
+      testOnCreate="true"
+      testOnBorrow="true"
+    />              
   </GlobalNamingResources>
 
   <!-- A "Service" is a collection of one or more "Connectors" that share
