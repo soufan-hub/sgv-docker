@@ -74,8 +74,9 @@ sudo chmod +x /usr/local/bin/ctop
 # git clone sgv-docker repo
 sudo mkdir -p /java
 sudo rm -Rf /java/sgv-docker
-
 sudo git clone https://bitbucket.org/aloingressos/sgv-docker.git /java/sgv-docker
+sudo chmod 775 /java/sgv-docker
+cd /java/sgv-docker
 
 sudo sudo git fetch --all && git reset --hard HEAD && sudo git clean -f -d && sudo git pull
 
