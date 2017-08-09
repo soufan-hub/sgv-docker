@@ -75,6 +75,12 @@ sudo chmod +x /usr/local/bin/ctop
 sudo mkdir -p /java
 sudo git clone https://bitbucket.org/aloingressos/sgv-docker.git /java/sgv-docker
 cd /java/sgv-docker
+
+if [ -e "/java/sgv-docker/.git/index.lock" ]; then
+	echo "Removendo arquivo do lock : /java/sgv-docker/.git/index.lock"
+	sudo rm -f /java/sgv-docker/.git/index.lock;
+fi
+
 sudo sudo git fetch --all && git reset --hard HEAD && sudo git clean -f -d && sudo git pull
 
 sudo docker-compose down
