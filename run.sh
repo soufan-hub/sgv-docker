@@ -96,8 +96,8 @@ sudo docker-compose build --no-cache
 sudo docker-compose up -d
 
 sudo chmod -Rf 775 *
-sudo ./resetDb.sh
 sudo ./updateMongo.sh
 sudo ./updateSgv.sh
 sudo ./updateStatic.sh
 sudo ./updateValidator.sh
+sudo ./resetDb.sh
