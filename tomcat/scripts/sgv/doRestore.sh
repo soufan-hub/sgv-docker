@@ -1,6 +1,6 @@
 #!/bin/bash
 
-/usr/bin/pg_restore --host postgres --port 5432 --username "alo" --dbname $1 --no-password  --verbose $(ls -1r /java/bkps/*.gz | head -1) 2>&1
+/usr/bin/pg_restore --host postgres --port 5432 --username "alo" --dbname $1 --no-password  --verbose --clean $(ls -1r /java/bkps/*.gz | head -1) 2>&1
 
 if [ $? -eq 0 ]; then
 	echo "###################################################################"
