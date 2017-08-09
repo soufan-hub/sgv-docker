@@ -37,7 +37,7 @@ RUN echo "kernel.shmmax=2147483648" >> /etc/sysctl.conf
 RUN echo "kernel.shmall=524288" >> /etc/sysctl.conf
 
 USER postgres
-RUN wget -v https://storage.googleapis.com/sga-file/sgv/new/alop_sgv_20170628.backup -O /tmp/alo.dump
+RUN wget -v https://storage.googleapis.com/sga-file/sgv/new/alop_sgv_20170809.backup -O /tmp/alo.dump
 
 #RUN export export PGPASSWORD=alo2020
 RUN /etc/init.d/postgresql start \
