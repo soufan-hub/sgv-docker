@@ -51,7 +51,7 @@ ADD ./cfg/server.xml ./tomcat/conf/
 RUN mkdir bkps
 ADD ./scripts/sgv/doDump.sh ./scripts/sgv/
 ADD ./scripts/sgv/doRestore.sh ./scripts/sgv/
-RUN chmod 775 -Rf bkps
+RUN chmod 777 -Rf bkps
 RUN chmod 775 -Rf scripts
 
 #ADD http://homologacao.aloingressos.com.br:81/hudson/view/SGV/job/alo-sgv-web/ws/target/sgv.war /java/tomcat/webapps
