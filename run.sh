@@ -92,7 +92,7 @@ sudo docker-compose build --no-cache
 	
 sudo docker-compose up -d
 	
-sudo ./resetDb.sh	
+sudo ./resetDb.sh
 sudo ./updateMongo.sh
 sudo ./updateSgv.sh
 sudo ./updateStatic.sh
