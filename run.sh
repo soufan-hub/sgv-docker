@@ -75,7 +75,7 @@ sudo chmod +x /usr/local/bin/ctop
 sudo mkdir -p /java
 sudo git clone https://bitbucket.org/aloingressos/sgv-docker.git /java/sgv-docker
 cd /java/sgv-docker
-sudo git reset --hard && sudo git fetch && sudo git pull
+sudo sudo git fetch --all && git reset --hard HEAD && sudo git clean -f -d && sudo git pull
 
 sudo docker-compose down
 sudo docker volume remove sgvdocker_db-data
