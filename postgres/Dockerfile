@@ -32,6 +32,10 @@ RUN echo "checkpoint_completion_target = 0.7" >> /etc/postgresql/9.3/main/postgr
 RUN echo "wal_buffers = 16MB" >> /etc/postgresql/9.3/main/postgresql.conf
 RUN echo "default_statistics_target = 100" >> /etc/postgresql/9.3/main/postgresql.conf
 
+# Kernel params - max open files - PG9.3
+RUN echo "kernel.shmmax=2147483648" >> /etc/sysctl.conf
+RUN echo "kernel.shmall=524288" >> /etc/sysctl.conf
+
 USER postgres
 RUN wget -v https://storage.googleapis.com/sga-file/sgv/new/alop_sgv_20170628.backup -O /tmp/alo.dump
 
