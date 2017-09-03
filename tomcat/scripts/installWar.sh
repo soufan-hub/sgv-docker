@@ -5,7 +5,8 @@ export WAR_NAME_NEW="/java/install/$1##$(date +%s).war"
 export URL=$2
 
 echo "Baixando $URL";
-curl -# -o ${WAR_NAME} --url $URL;
+#curl -# -o ${WAR_NAME} --url $URL;
+wget --timeout 3600 $URL -O ${WAR_NAME}; 
 cp -v ${WAR_NAME} ${WAR_NAME_NEW};
 mv -v ${WAR_NAME_NEW} /java/tomcat/webapps;
 
