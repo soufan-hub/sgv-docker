@@ -51,7 +51,7 @@ sudo apt-get autoclean -y
 sudo apt-get install git curl wget -y
 
 # Alternatively you can use the official docker install script
-wget -qO- https://get.docker.com/ | sudo sh
+wget  --progress=bar -qO- https://get.docker.com/ | sudo sh
 
 # Install docker-compose
 COMPOSE_VERSION=`git ls-remote https://github.com/docker/compose | grep refs/tags | grep -oP "[0-9]+\.[0-9][0-9]+\.[0-9]+$" | tail -n 1`
@@ -68,7 +68,7 @@ sudo mv docker-cleanup /usr/local/bin/docker-cleanup
 sudo chmod +x /usr/local/bin/docker-cleanup
 
 # Install ctop
-sudo wget https://github.com/bcicen/ctop/releases/download/v0.5/ctop-0.5-linux-amd64 -O /usr/local/bin/ctop
+sudo wget --progress=bar https://github.com/bcicen/ctop/releases/download/v0.5/ctop-0.5-linux-amd64 -O /usr/local/bin/ctop
 sudo chmod +x /usr/local/bin/ctop		
 	
 # git clone sgv-docker repo

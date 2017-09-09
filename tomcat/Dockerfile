@@ -11,7 +11,7 @@ RUN apt-get update
 RUN apt-get install --fix-missing -y software-properties-common unzip htop sudo postgresql-client inetutils-ping vim wget curl sysvbanner
 
 WORKDIR /java
-RUN wget -N -P /java/install -v https://storage.googleapis.com/sga-file/sgv/new/install/jdk-8u131-linux-x64.tar.gz && true
+RUN wget --progress=bar -N -P /java/install -v https://storage.googleapis.com/sga-file/sgv/new/install/jdk-8u131-linux-x64.tar.gz && true
 RUN tar xvzf ./install/jdk*.tar.gz
 RUN mv /java/jdk* /java/jdk
 RUN echo "export JAVA_HOME=/java/jdk" >> /etc/bash.bashrc
@@ -19,7 +19,7 @@ RUN echo "export PATH=$PATH:$JAVA_HOME/bin" >> /etc/bash.bashrc
 
 # INSTALANDO TOMCAT 8.0.43
 #RUN wget -N -P /java/install -v https://storage.googleapis.com/sga-file/sgv/new/install/apache-tomcat-8.5.15.zip
-RUN wget -N -P /java/install -v https://storage.googleapis.com/sga-file/sgv/new/install/apache-tomcat-8.5.15.zip
+RUN wget --progress=bar -N -P /java/install -v https://storage.googleapis.com/sga-file/sgv/new/install/apache-tomcat-8.5.15.zip
 
 RUN unzip -o ./install/apache-tomcat-*.zip
 RUN mv apache-tomcat-* tomcat
@@ -28,8 +28,8 @@ RUN mv apache-tomcat-* tomcat
 #RUN 
 #RUN wget -N -P /java/tomcat/lib http://central.maven.org/maven2/org/postgresql/postgresql/42.1.1/postgresql-42.1.1.jar
 RUN rm -f /java/tomcat/lib/postgres*.jar
-RUN wget -N -P /java/tomcat/lib http://central.maven.org/maven2/org/postgresql/postgresql/9.3-1104-jdbc41/postgresql-9.3-1104-jdbc41.jar
-RUN wget -N -P /java/tomcat/lib http://central.maven.org/maven2/org/glassfish/javax.faces/2.2.6/javax.faces-2.2.6.jar
+RUN wget --progress=bar -N -P /java/tomcat/lib http://central.maven.org/maven2/org/postgresql/postgresql/9.3-1104-jdbc41/postgresql-9.3-1104-jdbc41.jar
+RUN wget --progress=bar -N -P /java/tomcat/lib http://central.maven.org/maven2/org/glassfish/javax.faces/2.2.6/javax.faces-2.2.6.jar
 #RUN wget -N -P /java/tomcat/lib http://central.maven.org/maven2/org/primefaces/primefaces/5.3/primefaces-5.3.jar
 
 #RUN wget -N -P /java/tomcat/webapps -v http://homologacao.aloingressos.com.br:81/hudson/view/SGV/job/alo-sgv-web/ws/target/sgv.war;exit
