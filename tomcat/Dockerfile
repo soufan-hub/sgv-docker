@@ -32,10 +32,6 @@ RUN wget --progress=bar -N -P /java/tomcat/lib http://central.maven.org/maven2/o
 RUN wget --progress=bar -N -P /java/tomcat/lib http://central.maven.org/maven2/org/glassfish/javax.faces/2.2.6/javax.faces-2.2.6.jar
 #RUN wget -N -P /java/tomcat/lib http://central.maven.org/maven2/org/primefaces/primefaces/5.3/primefaces-5.3.jar
 
-#RUN wget -N -P /java/tomcat/webapps -v http://homologacao.aloingressos.com.br:81/hudson/view/SGV/job/alo-sgv-web/ws/target/sgv.war;exit
-#RUN wget -N -P /java/tomcat/webapps -v http://homologacao.aloingressos.com.br:81/hudson/view/Static/job/static/ws/target/static.war
-#RUN wget -N -O /java/tomcat/webapps/validation-ws.war -v http://homologacao.aloingressos.com.br:81/hudson/view/SGV/job/alo-validation-sgv-ws/ws/target/ProducerWS.war
-
 RUN chmod 775 -Rf tomcat
 #RUN ln -s tomcat/webapps tomcat/deploy
 EXPOSE 8080
@@ -54,7 +50,7 @@ ADD ./scripts/sgv/doRestore.sh ./scripts/sgv/
 RUN chmod 777 -Rf bkps
 RUN chmod 775 -Rf scripts
 
-#ADD http://homologacao.aloingressos.com.br:81/hudson/view/SGV/job/alo-sgv-web/ws/target/sgv.war /java/tomcat/webapps
+#ADD http://hom.voy.com.br/jenkins/view/SGV/job/alo-sgv-web/ws/target/sgv.war /java/tomcat/webapps
 
 ENV JAVA_HOME "/java/jdk"
 
