@@ -29,7 +29,7 @@ RUN mv apache-tomcat-* tomcat
 #RUN wget -N -P /java/tomcat/lib http://central.maven.org/maven2/org/postgresql/postgresql/42.1.1/postgresql-42.1.1.jar
 RUN rm -f /java/tomcat/lib/postgres*.jar
 RUN wget --progress=bar -N -P /java/tomcat/lib http://central.maven.org/maven2/org/postgresql/postgresql/9.3-1104-jdbc41/postgresql-9.3-1104-jdbc41.jar
-RUN wget --progress=bar -N -P /java/tomcat/lib http://central.maven.org/maven2/org/glassfish/javax.faces/2.2.6/javax.faces-2.2.6.jar
+RUN wget --progress=bar -N -P /java/tomcat/lib http://central.maven.org/maven2/org/glassfish/javax.faces/2.2.14/javax.faces-2.2.14.jar
 #RUN wget -N -P /java/tomcat/lib http://central.maven.org/maven2/org/primefaces/primefaces/5.3/primefaces-5.3.jar
 
 RUN chmod 775 -Rf tomcat
