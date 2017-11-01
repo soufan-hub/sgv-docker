@@ -1,2 +1,2 @@
 #!/bin/bash
-/java/scripts/installWar.sh static http://homologacao.aloingressos.com.br:81/hudson/view/Static/job/static/ws/target/static.war
+/java/scripts/installWar.sh static http://hom.voy.com.br/jenkins/view/Static/job/static/ws/target/static.war
