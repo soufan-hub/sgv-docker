@@ -5,9 +5,13 @@ export WAR_NAME_NEW="/java/install/$1##$(date +%s).war"
 export URL=$2
 
 echo "Baixando $URL";
-wget --timeout 3600 -q --show-progress --progress=bar --header="Authorization: Basic ZGVwbG95OmNhdG90YUAyMDE3" $URL -O ${WAR_NAME}; 
-cp -v ${WAR_NAME} ${WAR_NAME_NEW};
-mv -v ${WAR_NAME_NEW} /java/tomcat/webapps;
+wget --timeout 3600 -q --show-progress --progress=bar --header="Authorization: Basic ZGVwbG95OmNhdG90YUAyMDE3" $URL -O ${WAR_NAME};
 
-echo "$1 atualizado com sucesso";
+if [ $? -eq 0 ]; then
+	cp -v ${WAR_NAME} ${WAR_NAME_NEW};
+	mv -v ${WAR_NAME_NEW} /java/tomcat/webapps;
+	echo "$1 atualizado com sucesso";
+else
+	banner "ERRO ${WAR_NAME}";
+fi 
 
