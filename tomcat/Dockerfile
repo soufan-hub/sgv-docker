@@ -8,7 +8,7 @@ RUN umask 644
 RUN mkdir -p /java/install
 
 RUN apt-get update
-RUN apt-get install --fix-missing -y software-properties-common unzip htop sudo postgresql-client inetutils-ping vim wget curl sysvbanner
+RUN apt-get install --fix-missing -y software-properties-common unzip htop sudo postgresql-client inetutils-ping vim wget curl sysvbanner apt-utils
 
 WORKDIR /java
 RUN wget --timeout 3600 --progress=bar:force:noscroll -N -P /java/install -v https://storage.googleapis.com/sga-file/sgv/new/install/jdk-8u131-linux-x64.tar.gz && true
