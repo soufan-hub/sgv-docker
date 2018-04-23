@@ -48,7 +48,7 @@ sudo apt-get autoremove -y
 sudo apt-get autoclean -y
 
 # install git
-sudo apt-get install git curl wget -y
+sudo apt-get install git curl wget apt-utils openssh-server -y
 
 # Alternatively you can use the official docker install script
 wget --progress=bar:force:noscroll -qO- https://get.docker.com/ | sudo sh
@@ -87,6 +87,7 @@ sudo docker volume prune -f
 sudo docker container prune -f
 sudo docker container rm tomcat -f
 sudo docker container rm postgres -f
+sudo docker container rm mongodb -f
 
 # remove webapps antigas
 sudo rm -Rf /java/tomcat/webapps
