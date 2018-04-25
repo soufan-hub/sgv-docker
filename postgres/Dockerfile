@@ -15,7 +15,7 @@ RUN apt-get install -y software-properties-common unzip curl wget sudo openssl g
 
 # INSTALANDO POSTGRES
 RUN apt-get update && apt-get -y -q install python-software-properties software-properties-common \
-    && apt-get -y -q install postgresql-9.6 postgresql-client-9.6 postgresql-contrib-9.6
+    && apt-get -y -q install postgresql postgresql-client postgresql-contrib
 
 
 USER root
