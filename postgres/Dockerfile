@@ -24,13 +24,17 @@ RUN echo "max_connections = 500" >> /etc/postgresql/9.6/main/postgresql.conf
 RUN echo "shared_buffers = 1GB" >> /etc/postgresql/9.6/main/postgresql.conf
 RUN echo "effective_cache_size = 3GB" >> /etc/postgresql/9.6/main/postgresql.conf
 RUN echo "maintenance_work_mem = 256MB" >> /etc/postgresql/9.6/main/postgresql.conf
-RUN echo "checkpoint_segments = 32" >> /etc/postgresql/9.6/main/postgresql.conf
+RUN echo "min_wal_size = 1GB" >> /etc/postgresql/9.6/main/postgresql.conf
+RUN echo "max_wal_size = 2GB" >> /etc/postgresql/9.6/main/postgresql.conf
 RUN echo "checkpoint_completion_target = 0.7" >> /etc/postgresql/9.6/main/postgresql.conf
 RUN echo "wal_buffers = 16MB" >> /etc/postgresql/9.6/main/postgresql.conf
 RUN echo "default_statistics_target = 100" >> /etc/postgresql/9.6/main/postgresql.conf
 RUN echo "random_page_cost = 4" >> /etc/postgresql/9.6/main/postgresql.conf
 RUN echo "effective_io_concurrency = 2" >> /etc/postgresql/9.6/main/postgresql.conf
+RUN echo "max_worker_processes = 2" >> /etc/postgresql/9.6/main/postgresql.conf
+RUN echo "max_parallel_workers_per_gather = 1" >> /etc/postgresql/9.6/main/postgresql.conf
 RUN echo "work_mem = 2097kB" >> /etc/postgresql/9.6/main/postgresql.conf
+
 
 # Kernel params - max open files - PG9.6
 RUN echo "kernel.shmmax=2147483648" >> /etc/sysctl.conf
