@@ -14,9 +14,7 @@ RUN apt-get install -y software-properties-common unzip curl wget sudo openssl g
 #RUN echo "deb http://apt.postgresql.org/pub/repos/apt/ precise-pgdg main" > /etc/apt/sources.list.d/pgdg.list
 
 # INSTALANDO POSTGRES
-RUN apt-get update && apt-get -y -q install python-software-properties software-properties-common \
-    && apt-get -y -q install postgresql postgresql-client postgresql-contrib
-
+RUN apt-get update && apt-get -y -q software-properties-common postgresql postgresql-client postgresql-contrib
 
 USER root
 RUN echo "host all  all    0.0.0.0/0  trust" >> /etc/postgresql/9.6/main/pg_hba.conf
