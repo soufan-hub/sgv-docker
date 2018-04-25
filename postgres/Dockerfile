@@ -9,7 +9,7 @@ RUN umask 644
 RUN apt-get update
 RUN apt-get install -y software-properties-common unzip curl wget sudo openssl git vim apt-utils
 
-# REPOSITORIOS PG
+# REPOSITORIOS PG 96
 RUN add-apt-repository "deb http://apt.postgresql.org/pub/repos/apt/ $(lsb_release -sc)-pgdg main"
 RUN wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key add -
 
