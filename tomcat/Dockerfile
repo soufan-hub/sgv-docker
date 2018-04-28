@@ -7,6 +7,9 @@ MAINTAINER Lucas Dall Agnol "lucas@aloingressos.com.br"
 RUN umask 644
 RUN mkdir -p /java/install
 
+RUN apt-get update
+RUN apt-get install --fix-missing -y software-properties-common python-software-properties
+
 # REPOSITORIOS PG 96
 RUN add-apt-repository "deb http://apt.postgresql.org/pub/repos/apt/ $(lsb_release -sc)-pgdg main"
 RUN wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key add -
