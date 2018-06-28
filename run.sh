@@ -50,6 +50,11 @@ sudo apt-get install git curl wget apt-utils openssh-server software-properties-
 # Alternatively you can use the official docker install script
 wget --progress=bar:force:noscroll -qO- https://get.docker.com/ | sudo sh
 
+# REPOSITORIOS PG 96
+add-apt-repository "deb http://apt.postgresql.org/pub/repos/apt/ $(lsb_release -sc)-pgdg main"
+wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key add -
+
+
 # Install docker-compose
 COMPOSE_VERSION=`git ls-remote https://github.com/docker/compose | grep refs/tags | grep -oP "[0-9]+\.[0-9][0-9]+\.[0-9]+$" | tail -n 1`
 sudo sh -c "curl -L https://github.com/docker/compose/releases/download/${COMPOSE_VERSION}/docker-compose-`uname -s`-`uname -m` > /usr/local/bin/docker-compose"
