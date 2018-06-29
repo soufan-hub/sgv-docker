@@ -33,9 +33,6 @@ if [ -e "/etc/init.d/mongodb" ]; then
 	sudo update-rc.d mongodb disable;
 fi
 
-# Install kernel extra's to enable docker aufs support
-sudo apt-get -y install linux-image-extra-$(uname -r)
-
 # Add Docker PPA and install latest version
 # sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 36A1D7869245C8950F966E92D8576A8BA88D21E9
 # sudo sh -c "echo deb https://get.docker.io/ubuntu docker main > /etc/apt/sources.list.d/docker.list"
@@ -47,11 +44,16 @@ sudo apt-gsudo move docker* -y
 sudo apt-get autoremove -y
 sudo apt-get autoclean -y
 
-# install git
-sudo apt-get install git curl wget apt-utils openssh-server -y
+# install 
+sudo apt-get install git curl wget apt-utils openssh-server software-properties-common python-software-properties -y
 
 # Alternatively you can use the official docker install script
 wget --progress=bar:force:noscroll -qO- https://get.docker.com/ | sudo sh
+
+# REPOSITORIOS PG 96
+add-apt-repository "deb http://apt.postgresql.org/pub/repos/apt/ $(lsb_release -sc)-pgdg main"
+wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key add -
+
 
 # Install docker-compose
 COMPOSE_VERSION=`git ls-remote https://github.com/docker/compose | grep refs/tags | grep -oP "[0-9]+\.[0-9][0-9]+\.[0-9]+$" | tail -n 1`
@@ -74,9 +76,12 @@ sudo chmod +x /usr/local/bin/ctop
 # git clone sgv-docker repo
 sudo mkdir -p /java
 sudo rm -Rf /java/sgv-docker
-sudo git clone https://bitbucket.org/aloingressos/sgv-docker.git /java/sgv-docker
-sudo chmod 775 /java/sgv-docker
+sudo git clone https://bitbucket.org/aloingressos/sgv-docker/branch/pg96 /java/sgv-docker
 cd /java/sgv-docker
+sudo git checkout pg96
+sudo git pull origin pg96
+sudo chmod 775 /java/sgv-docker
+
 
 sudo sudo git fetch --all && git reset --hard HEAD && sudo git clean -f -d && sudo git pull
 

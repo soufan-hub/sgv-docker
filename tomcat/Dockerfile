@@ -8,7 +8,14 @@ RUN umask 644
 RUN mkdir -p /java/install
 
 RUN apt-get update
-RUN apt-get install --fix-missing -y software-properties-common unzip htop sudo postgresql-client inetutils-ping vim wget curl sysvbanner apt-utils
+RUN apt-get install -y software-properties-common python-software-properties unzip curl wget sudo git vim apt-utils inetutils-ping sysvbanner
+
+# REPOSITORIOS PG 96
+RUN add-apt-repository "deb http://apt.postgresql.org/pub/repos/apt/ $(lsb_release -sc)-pgdg main"
+RUN wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key add -
+
+RUN apt-get update
+RUN apt-get install --fix-missing -y htop sudo postgresql-client-9.6
 
 WORKDIR /java
 RUN wget --timeout 3600 --progress=bar:force:noscroll -N -P /java/install -v https://storage.googleapis.com/sga-file/sgv/new/install/jdk-8u131-linux-x64.tar.gz && true
@@ -27,7 +34,7 @@ RUN mv apache-tomcat-* tomcat
 #RUN 
 #RUN wget --timeout 3600 --progress=bar:force:noscroll -N -P /java/tomcat/lib http://central.maven.org/maven2/org/postgresql/postgresql/42.1.1/postgresql-42.1.1.jar
 RUN rm -f /java/tomcat/lib/postgres*.jar
-RUN wget --timeout 3600 --progress=bar:force:noscroll -N -P /java/tomcat/lib http://central.maven.org/maven2/org/postgresql/postgresql/9.3-1104-jdbc41/postgresql-9.3-1104-jdbc41.jar
+RUN wget --timeout 3600 --progress=bar:force:noscroll -N -P /java/tomcat/lib http://central.maven.org/maven2/org/postgresql/postgresql/42.2.2/postgresql-42.2.2.jar
 RUN wget --timeout 3600 --progress=bar:force:noscroll -N -P /java/tomcat/lib http://central.maven.org/maven2/org/glassfish/javax.faces/2.2.14/javax.faces-2.2.14.jar
 
 
