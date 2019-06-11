@@ -46,6 +46,7 @@ ADD ./scripts/installWar.sh ./scripts/
 ADD ./scripts/updateSgv.sh ./scripts/
 ADD ./scripts/updateStatic.sh ./scripts/
 ADD ./scripts/updateValidator.sh ./scripts/
+ADD ./scripts/updateBiometria.sh ./scripts/
 ADD ./cfg/tomcat-users.xml ./tomcat/conf/
 ADD ./cfg/context.xml ./tomcat/conf/
 ADD ./cfg/server.xml ./tomcat/conf/
