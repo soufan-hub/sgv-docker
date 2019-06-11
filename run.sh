@@ -106,4 +106,5 @@ sudo ./updateMongo.sh
 sudo ./updateSgv.sh
 sudo ./updateStatic.sh
 sudo ./updateValidator.sh
+sudo ./updateBiometria.sh
 sudo ./resetDb.sh

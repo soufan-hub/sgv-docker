@@ -43,13 +43,17 @@ RUN echo "kernel.shmall=524288" >> /etc/sysctl.conf
 USER postgres
 RUN wget --progress=bar:force:noscroll https://storage.googleapis.com/sga-file/sgv/new/alop_sgv_20180628.backup -O /tmp/alo.dump
 
-#RUN export export PGPASSWORD=alo2020
 RUN /etc/init.d/postgresql start \
 	&& dropdb --if-exists -e alop_sgv \
     && psql -c "CREATE USER alo WITH SUPERUSER PASSWORD 'alo2020';" \
     && psql -c "CREATE DATABASE alop_sgv OWNER alo;" \
     && psql -c "GRANT ALL on DATABASE alop_sgv TO alo;" \
     && pg_restore -w -F c -v --role alo -U postgres -d alop_sgv /tmp/alo.dump
+
+RUN /etc/init.d/postgresql start \
+	&& dropdb --if-exists -e voyp_biometria \
+    && psql -c "CREATE DATABASE voyp_biometria OWNER alo;" \
+    && psql -c "GRANT ALL on DATABASE voyp_biometria TO alo;"
 
 EXPOSE 5432
 
