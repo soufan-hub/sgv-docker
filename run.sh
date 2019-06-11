@@ -76,10 +76,10 @@ sudo chmod +x /usr/local/bin/ctop
 # git clone sgv-docker repo
 sudo mkdir -p /java
 sudo rm -Rf /java/sgv-docker
-sudo git clone https://bitbucket.org/aloingressos/sgv-docker/branch/pg96 /java/sgv-docker
+sudo git clone https://bitbucket.org/aloingressos/sgv-docker/branch/biometria /java/sgv-docker
 cd /java/sgv-docker
-sudo git checkout pg96
-sudo git pull origin pg96
+sudo git checkout biometria
+sudo git pull origin biometria
 sudo chmod 775 /java/sgv-docker
 
 
