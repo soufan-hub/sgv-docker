@@ -13,13 +13,7 @@ while true; do
   # would be killed anyway after being an orphan(when the parent process
   # exits). But this ensures that and probably exit sooner.
   kill -0 $$ 2>/dev/null || exit
-done &	
-
-if [ -e "/etc/init.d/glassfish" ]; then
-	echo "Parando/desativando servico local : glassfish"
-	sudo service glassfish stop;
-	sudo update-rc.d glassfish disable;
-fi
+done
 
 if [ -e "/etc/init.d/postgresql" ]; then
 	echo "Parando/desativando servico local : postgresql"
