@@ -51,9 +51,9 @@ RUN /etc/init.d/postgresql start \
     && pg_restore -w -F c -v --role alo -U postgres -d alop_sgv /tmp/alo.dump
 
 RUN /etc/init.d/postgresql start \
-	&& dropdb --if-exists -e voyp_biometria \
-    && psql -c "CREATE DATABASE voyp_biometria OWNER alo;" \
-    && psql -c "GRANT ALL on DATABASE voyp_biometria TO alo;"
+	&& dropdb --if-exists -e voyp_sgv_biometria \
+    && psql -c "CREATE DATABASE voyp_sgv_biometria OWNER alo;" \
+    && psql -c "GRANT ALL on DATABASE voyp_sgv_biometria TO alo;"
 
 EXPOSE 5432
 
