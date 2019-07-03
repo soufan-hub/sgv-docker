@@ -41,7 +41,7 @@ RUN echo "kernel.shmmax=2147483648" >> /etc/sysctl.conf
 RUN echo "kernel.shmall=524288" >> /etc/sysctl.conf
 
 USER postgres
-RUN wget --progress=bar:force:noscroll https://storage.googleapis.com/sga-file/sgv/new/alop_sgv_20180628.backup -O /tmp/alo.dump
+RUN wget --progress=bar:force:noscroll https://storage.googleapis.com/sga-file/sgv/new/alop_sgv_20180629.backup -O /tmp/alo.dump
 
 RUN /etc/init.d/postgresql start \
 	&& dropdb --if-exists -e alop_sgv \
