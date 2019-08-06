@@ -7,7 +7,7 @@ MAINTAINER Lucas Dall Agnol "lucas@aloingressos.com.br"
 RUN umask 644
 
 RUN apt-get update
-RUN apt-get install -y software-properties-common python-software-properties unzip curl wget sudo openssl git vim apt-utils
+RUN apt-get install -y --allow-unauthenticated software-properties-common python-software-properties unzip curl wget sudo openssl git vim apt-utils
 
 # REPOSITORIOS PG 96
 RUN add-apt-repository "deb http://apt.postgresql.org/pub/repos/apt/ $(lsb_release -sc)-pgdg main"

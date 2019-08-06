@@ -39,7 +39,7 @@ sudo apt-get autoremove -y
 sudo apt-get autoclean -y
 
 # install 
-sudo apt-get install git curl wget apt-utils openssh-server software-properties-common python-software-properties -y
+sudo apt-get install git curl wget apt-utils openssh-server software-properties-common python-software-properties -y --allow-unauthenticated
 
 # Alternatively you can use the official docker install script
 wget --progress=bar:force:noscroll -qO- https://get.docker.com/ | sudo sh

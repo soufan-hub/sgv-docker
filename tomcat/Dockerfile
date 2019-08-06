@@ -8,7 +8,7 @@ RUN umask 644
 RUN mkdir -p /java/install
 
 RUN apt-get update
-RUN apt-get install -y software-properties-common python-software-properties unzip curl wget sudo git vim apt-utils inetutils-ping sysvbanner
+RUN apt-get install -y --allow-unauthenticated software-properties-common python-software-properties unzip curl wget sudo git vim apt-utils inetutils-ping sysvbanner
 
 # REPOSITORIOS PG 96
 RUN add-apt-repository "deb http://apt.postgresql.org/pub/repos/apt/ $(lsb_release -sc)-pgdg main"
