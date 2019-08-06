@@ -8,14 +8,14 @@ RUN umask 644
 RUN mkdir -p /java/install
 
 RUN apt-get update
-RUN apt-get install -y software-properties-common python-software-properties unzip curl wget sudo git vim apt-utils inetutils-ping sysvbanner
+RUN apt-get install -y --allow-unauthenticated software-properties-common python-software-properties unzip curl wget sudo git vim apt-utils inetutils-ping sysvbanner
 
 # REPOSITORIOS PG 96
 RUN add-apt-repository "deb http://apt.postgresql.org/pub/repos/apt/ $(lsb_release -sc)-pgdg main"
 RUN wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key add -
 
 RUN apt-get update
-RUN apt-get install --fix-missing -y htop sudo postgresql-client-9.6
+RUN apt-get install --fix-missing -y --allow-unauthenticated htop sudo postgresql-client-9.6
 
 WORKDIR /java
 RUN wget --timeout 3600 --progress=bar:force:noscroll -N -P /java/install -v https://storage.googleapis.com/sga-file/sgv/new/install/jdk-8u131-linux-x64.tar.gz && true

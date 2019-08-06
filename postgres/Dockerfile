@@ -7,14 +7,14 @@ MAINTAINER Lucas Dall Agnol "lucas@aloingressos.com.br"
 RUN umask 644
 
 RUN apt-get update
-RUN apt-get install -y software-properties-common python-software-properties unzip curl wget sudo openssl git vim apt-utils
+RUN apt-get install -y --allow-unauthenticated software-properties-common python-software-properties unzip curl wget sudo openssl git vim apt-utils
 
 # REPOSITORIOS PG 96
 RUN add-apt-repository "deb http://apt.postgresql.org/pub/repos/apt/ $(lsb_release -sc)-pgdg main"
 RUN wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key add -
 
 # INSTALANDO POSTGRES
-RUN apt-get update && apt-get install -y software-properties-common postgresql-9.6 postgresql-client-9.6 postgresql-contrib-9.6
+RUN apt-get update && apt-get install -y --allow-unauthenticated software-properties-common postgresql-9.6 postgresql-client-9.6 postgresql-contrib-9.6
 
 USER root
 RUN echo "host all  all    0.0.0.0/0  trust" >> /etc/postgresql/9.6/main/pg_hba.conf
