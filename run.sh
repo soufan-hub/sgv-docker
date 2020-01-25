@@ -63,6 +63,7 @@ sudo sh -c "curl -L https://raw.githubusercontent.com/docker/compose/${COMPOSE_V
 
 # Install docker-cleanup command
 cd /tmp
+sudo rm -Rf 76b450a0c986e576e98b
 sudo git clone https://gist.github.com/76b450a0c986e576e98b.git
 cd 76b450a0c986e576e98b
 sudo git fetch && git pull
