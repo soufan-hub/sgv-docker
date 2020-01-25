@@ -63,6 +63,7 @@ sudo sh -c "curl -L https://raw.githubusercontent.com/docker/compose/${COMPOSE_V
 
 # Install docker-cleanup command
 cd /tmp
+sudo rm -Rf /tmp/76b450a0c986e576e98b
 sudo git clone https://gist.github.com/76b450a0c986e576e98b.git
 cd 76b450a0c986e576e98b
 sudo git fetch && git pull
@@ -76,12 +77,10 @@ sudo chmod +x /usr/local/bin/ctop
 # git clone sgv-docker repo
 sudo mkdir -p /java
 sudo rm -Rf /java/sgv-docker
-sudo git clone https://bitbucket.org/aloingressos/sgv-docker/branch/pg96 /java/sgv-docker
+sudo git clone https://lucasdallagnol10@bitbucket.org/aloingressos/sgv-docker.git /java/sgv-docker
 cd /java/sgv-docker
-sudo git checkout pg96
-sudo git pull origin pg96
+sudo git pull
 sudo chmod 775 /java/sgv-docker
-
 
 sudo sudo git fetch --all && git reset --hard HEAD && sudo git clean -f -d && sudo git pull
 
