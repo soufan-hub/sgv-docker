@@ -40,7 +40,7 @@ fi
 # sudo apt-get install lxc-docker -y
 
 # removing old docker 
-sudo apt-gsudo move docker* -y  
+sudo apt remove docker* -y  
 sudo apt-get autoremove -y
 sudo apt-get autoclean -y
 
