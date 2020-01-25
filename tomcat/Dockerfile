@@ -32,10 +32,9 @@ RUN mv apache-tomcat-* tomcat
 
 # BAIXANDO JARS CLASSPATH TOMCAT
 #RUN 
-#RUN wget --timeout 3600 --progress=bar:force:noscroll -N -P /java/tomcat/lib http://central.maven.org/maven2/org/postgresql/postgresql/42.1.1/postgresql-42.1.1.jar
 RUN rm -f /java/tomcat/lib/postgres*.jar
-RUN wget --timeout 3600 --progress=bar:force:noscroll -N -P /java/tomcat/lib http://central.maven.org/maven2/org/postgresql/postgresql/42.2.2/postgresql-42.2.2.jar
-RUN wget --timeout 3600 --progress=bar:force:noscroll -N -P /java/tomcat/lib http://central.maven.org/maven2/org/glassfish/javax.faces/2.2.14/javax.faces-2.2.14.jar
+RUN wget --timeout 3600 --progress=bar:force:noscroll -N -P /java/tomcat/lib https://repo1.maven.org/maven2/org/postgresql/postgresql/42.2.2/postgresql-42.2.2.jar
+RUN wget --timeout 3600 --progress=bar:force:noscroll -N -P /java/tomcat/lib https://repo1.maven.org/maven2/org/glassfish/javax.faces/2.2.14/javax.faces-2.2.14.jar
 
 
 RUN chmod 775 -Rf tomcat
