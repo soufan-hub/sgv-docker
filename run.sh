@@ -57,32 +57,24 @@ wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key a
 
 # Install docker-compose
 COMPOSE_VERSION=`git ls-remote https://github.com/docker/compose | grep refs/tags | grep -oP "[0-9]+\.[0-9][0-9]+\.[0-9]+$" | tail -n 1`
-sudo sh -c "curl -L https://github.com/docker/compose/releases/download/${COMPOSE_VERSION}/docker-compose-`uname -s`-`uname -m` > /usr/local/bin/docker-compose"
+sudo sh -c "curl -L https://github.com/docker/compose/releases/download/${COMPOSE_VERSION}/docker-compose-`uname -s`-`uname -m` -o /usr/local/bin/docker-compose"
 sudo chmod +x /usr/local/bin/docker-compose
-sudo sh -c "curl -L https://raw.githubusercontent.com/docker/compose/${COMPOSE_VERSION}/contrib/completion/bash/docker-compose > /etc/bash_completion.d/docker-compose"
+sudo sh -c "curl -L https://raw.githubusercontent.com/docker/compose/${COMPOSE_VERSION}/contrib/completion/bash/docker-compose -o /etc/bash_completion.d/docker-compose"
 
-# Install docker-cleanup command
-cd /tmp
-sudo rm -Rf /tmp/76b450a0c986e576e98b
-sudo git clone https://gist.github.com/76b450a0c986e576e98b.git
-cd 76b450a0c986e576e98b
-sudo git fetch && git pull
-sudo mv docker-cleanup /usr/local/bin/docker-cleanup
-sudo chmod +x /usr/local/bin/docker-cleanup
+# docker prune
+sudo docker system prune --all --force
 
 # Install ctop
-sudo wget --progress=bar:force:noscroll https://github.com/bcicen/ctop/releases/download/v0.5/ctop-0.5-linux-amd64 -O /usr/local/bin/ctop
-sudo chmod +x /usr/local/bin/ctop		
+#sudo wget --progress=bar:force:noscroll https://github.com/bcicen/ctop/releases/download/v0.5/ctop-0.5-linux-amd64 -O /usr/local/bin/ctop
+#sudo chmod +x /usr/local/bin/ctop		
 	
 # git clone sgv-docker repo
+sudo rm -Rf /java
 sudo mkdir -p /java
-sudo rm -Rf /java/sgv-docker
 sudo git clone https://lucasdallagnol10@bitbucket.org/aloingressos/sgv-docker.git /java/sgv-docker
 cd /java/sgv-docker
-sudo git pull
+sudo git fetch --all && sudo git reset --hard HEAD && sudo git clean -f -d && sudo git pull
 sudo chmod 775 /java/sgv-docker
-
-sudo sudo git fetch --all && git reset --hard HEAD && sudo git clean -f -d && sudo git pull
 
 sudo docker-compose down
 sudo docker volume remove sgvdocker_db-data
